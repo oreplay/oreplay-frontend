@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { ControlPunch, Participant, Split } from "../../../../../../../domain/types/v1api"
-import { getElapsedSeconds, PunchRow, toPunchRows } from "./punchRows.ts"
+import { getElapsedSeconds, getPunchBib, PunchRow, toPunchRows } from "./punchRows.ts"
 
 const READING_TIME = "2026-11-27T10:33:05.000+01:00"
 
@@ -41,11 +41,32 @@ describe("getElapsedSeconds", () => {
   })
 })
 
+describe("getPunchBib", () => {
+  it("shows the runner's own bib", () => {
+    expect(getPunchBib({ runner: RUNNER, team: { ...TEAM, bib_number: 300 } })).toBe("201")
+  })
+
+  it("shows the team's bib for a relay leg runner without one, as the API sends it", () => {
+    const legRunnerWithoutBib = { ...RUNNER, bib_number: "" as unknown as number }
+
+    expect(getPunchBib({ runner: legRunnerWithoutBib, team: { ...TEAM, bib_number: 307 } })).toBe(
+      "307",
+    )
+  })
+
+  it("shows no bib when neither the runner nor the team has one", () => {
+    const withoutBib = { ...RUNNER, bib_number: null as unknown as number }
+
+    expect(getPunchBib({ runner: withoutBib })).toBeNull()
+  })
+})
+
 describe("toPunchRows", () => {
   it("shows an individual punch with the runner", () => {
     const punches: ControlPunch[] = [{ split: SPLIT, runner: RUNNER }]
     const expected: PunchRow[] = [
       {
+        bib: "201",
         elapsedSeconds: 1385,
         id: "split-1",
         participant: RUNNER,
@@ -61,6 +82,7 @@ describe("toPunchRows", () => {
     const punches: ControlPunch[] = [{ split: SPLIT, runner: RUNNER, team: TEAM }]
     const expected: PunchRow[] = [
       {
+        bib: "201",
         elapsedSeconds: 1385,
         id: "split-1",
         participant: TEAM,
