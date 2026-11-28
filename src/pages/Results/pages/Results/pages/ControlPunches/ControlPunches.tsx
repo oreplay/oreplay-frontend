@@ -6,6 +6,7 @@ import { useFetchEventDetail } from "../../../../services/FetchHooks.ts"
 import { getEventPath } from "../../../../shared/eventPath.ts"
 import EventStageBanner from "../../components/EventStageBanner/EventStageBanner.tsx"
 import ControlPunchesContent from "./components/ControlPunchesContent.tsx"
+import "../../../../../../styles/tokens.css"
 import "../../../../../../styles/tailwind.css"
 
 const EVENT_DETAIL_STALE_MILLISECONDS = 15000

@@ -5,11 +5,33 @@ import { ControlPunch, Participant } from "../../../../../../../domain/types/v1a
  * What one row of the punches list shows, with the optional fields of the API already resolved.
  */
 export interface PunchRow {
+  bib: string | null
   elapsedSeconds: number | null
   id: string
   participant: Participant
   readingTime: string
   teamMemberName: string | null
+}
+
+/**
+ * Reads the bib of a participant as text. The API types it as a number, but sends an empty text or
+ * `null` for a runner without one, as relay leg runners whose team carries the bib.
+ * @param participant Runner or team, if any.
+ * @returns The bib, or `null` when there is none.
+ */
+function bibOf(participant: Participant | undefined): string | null {
+  const bib = String(participant?.bib_number ?? "").trim()
+  return bib === "" ? null : bib
+}
+
+/**
+ * Picks the bib that identifies who punched: the runner's own, or their team's when the runner has
+ * none, as in relays where the team carries the bib.
+ * @param punch One punch from the API.
+ * @returns The bib, or `null` when neither the runner nor the team has one.
+ */
+export function getPunchBib(punch: ControlPunch): string | null {
+  return bibOf(punch.runner) ?? bibOf(punch.team)
 }
 
 /**
@@ -45,6 +67,7 @@ export function toPunchRow(punch: ControlPunch): PunchRow | null {
   const puncher = punch.runner ?? punch.team
   const teamMemberName = punch.team && punch.runner ? punch.runner.full_name : null
   return {
+    bib: getPunchBib(punch),
     elapsedSeconds: getElapsedSeconds(puncher?.stage?.start_time, readingTime),
     id: punch.split.id,
     participant,

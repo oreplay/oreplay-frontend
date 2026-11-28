@@ -15,7 +15,7 @@ export default function PunchClockTime({ readingTime }: PunchClockTimeProps) {
     <Typography
       component="time"
       dateTime={readingTime}
-      sx={{ flexShrink: 0, fontVariantNumeric: "tabular-nums", fontWeight: 600, marginRight: 1 }}
+      sx={{ fontVariantNumeric: "tabular-nums", fontWeight: 600 }}
     >
       {formatPunchClockTime(readingTime)}
     </Typography>
