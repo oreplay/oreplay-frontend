@@ -72,7 +72,6 @@ export default function FootOSplits(
       />
 
       <SplitsViewContent
-        hasRadios={hasRadios}
         isTimeLossOn={isTimeLossOn}
         radiosList={radiosList}
         runners={runners}

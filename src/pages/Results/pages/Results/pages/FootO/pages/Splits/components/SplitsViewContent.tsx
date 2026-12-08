@@ -1,5 +1,3 @@
-import { Box } from "@mui/material"
-import ExperimentalFeatureAlert from "../../../../../../../../../components/ExperimentalFeatureAlert.tsx"
 import { OnlineControlModel } from "../../../../../../../../../shared/EntityTypes.ts"
 import { ProcessedRunnerModel } from "../../../../../../../components/VirtualTicket/shared/EntityTypes.ts"
 import { hasChipDownload } from "../../../../../shared/functions.ts"
@@ -10,7 +8,6 @@ import { showsTimeLoss, SPLITS_VIEW_CONFIG, SplitsView } from "../shared/splitsV
 import FootOSplitsTable from "./FootOSplitsTable/FootOSplitsTable.tsx"
 
 interface SplitsViewContentProps {
-  hasRadios: boolean
   isTimeLossOn: boolean
   radiosList: OnlineControlModel[]
   runners: ProcessedRunnerModel[]
@@ -19,7 +16,6 @@ interface SplitsViewContentProps {
 }
 
 export default function SplitsViewContent({
-  hasRadios,
   isTimeLossOn,
   radiosList,
   runners,
@@ -30,26 +26,18 @@ export default function SplitsViewContent({
   const hasRunnersWithSplits = runners.some((runner) => hasChipDownload(runner))
   const isMissingSplits = viewConfig.requiresChipDownload && !hasRunnersWithSplits
   const timeLossEnabled = showsTimeLoss(view, isTimeLossOn)
-  const showExperimentalAlert = timeLossEnabled && !hasRadios
 
   if (isMissingSplits) return <NoRunnerWithSplitsMsg />
 
   return (
-    <Box>
-      {showExperimentalAlert && (
-        <Box sx={{ padding: "16px 16px 0 16px" }}>
-          <ExperimentalFeatureAlert />
-        </Box>
-      )}
-      <FootOSplitsTable
-        headerStickyTopPx={splitsTableHeaderStickyTopPx(toolbarStickyTopPx)}
-        onlyRadios={viewConfig.onlyRadios}
-        radiosList={radiosList}
-        runners={runners}
-        showCumulative={viewConfig.showCumulative}
-        timeLossEnabled={timeLossEnabled}
-        timeLossThreshold={DEFAULT_TIME_LOSS_THRESHOLD}
-      />
-    </Box>
+    <FootOSplitsTable
+      headerStickyTopPx={splitsTableHeaderStickyTopPx(toolbarStickyTopPx)}
+      onlyRadios={viewConfig.onlyRadios}
+      radiosList={radiosList}
+      runners={runners}
+      showCumulative={viewConfig.showCumulative}
+      timeLossEnabled={timeLossEnabled}
+      timeLossThreshold={DEFAULT_TIME_LOSS_THRESHOLD}
+    />
   )
 }
