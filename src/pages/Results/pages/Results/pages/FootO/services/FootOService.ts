@@ -69,6 +69,7 @@ function wrongOnlineSplitsOrderWorkaround(
   runnersList: RunnerModel[],
   classesList?: StageClassModel[],
 ) {
+  // TODO #197 After changes in upload courses, the correct course order is returned and it should not be overwritten here
   try {
     if (classesList && classesList.length > 0) {
       // Find class within provided classesList
