@@ -183,7 +183,7 @@
       "Start": "Partidas (tempo local)",
       "Stats": {
         "DialogBody": "As estatísticas das etapas serão apresentadas.",
-        "DialogConfirm": "Ok",
+        "DialogConfirm": "OK",
         "DialogTitle": "Veja as estatísticas da etapa",
         "MenuText": "Estatísticas"
       },
@@ -384,6 +384,9 @@
       "ot": "Fora de tempo"
     },
     "Times": "Tempo",
+    "Totals": {
+      "NonTotalsData": "Os resultados carregados não parecem ser os resultados globais, pelo que não podem ser apresentados. O organizador tem de carregar os dados corretos."
+    },
     "TrailO": {
       "ExternalResults": "Os resultados desta etapa de Trail-O estão publicados em:",
       "MissingExternalResults": "A organização não configurou corretamente os resultados desta etapa de Trail-O. Por favor, contacte a organização."
